@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - Homecare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-page">
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='logo.jpg') }}" alt="Homecare" style="width: 100%; border-radius: 8px;">
+                </div>
+                <span>Homecare</span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('profissional.meu_perfil') }}" class="nav-link active">Meu Perfil</a>
+                <a href="{{ url_for('auth.logout') }}" class="nav-link">Sair</a>
+                <div class="user-avatar">
+                    {{ profissional.nome_completo[0] | upper }}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Cabeçalho -->
+            <div class="page-header">
+                <h1>Meu Perfil Profissional</h1>
+                <a href="{{ url_for('home') }}" class="btn btn-secondary">Voltar para Home</a>
+            </div>
+
+            <!-- Mensagens -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'danger' if category == 'error' else category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Informações Pessoais -->
+            <div class="card">
+                <div class="card-header bg-primary">
+                    <h3> Informações Pessoais</h3>
+                </div>
+                <div class="card-body">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>Nome Completo:</strong>
+                            <span>{{ profissional.nome_completo }}</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Email:</strong>
+                            <span>{{ usuario.email }}</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Telefone:</strong>
+                            <span>{{ profissional.telefone or 'Não informado' }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informações Profissionais -->
+            <div class="card">
+                <div class="card-header bg-info">
+                    <h3> Informações Profissionais</h3>
+                </div>
+                <div class="card-body">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>Especialidade:</strong>
+                            <span>{{ profissional.especialidade or 'Não informada' }}</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Registro Profissional:</strong>
+                            <span>{{ profissional.conselho_registro }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status da Conta -->
+            <div class="card">
+                <div class="card-header bg-warning">
+                    <h3> Status da Conta</h3>
+                </div>
+                <div class="card-body">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>Status:</strong>
+                            {% if usuario.ativo %}
+                                <span class="badge badge-success"> Ativo</span>
+                            {% else %}
+                                <span class="badge badge-warning">⏳ Aguardando Validação</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    {% if not usuario.ativo %}
+                    <div class="alert alert-info">
+                        <strong> Aguardando validação:</strong> Sua conta está em processo de ativação.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Informações da Conta -->
+            <div class="card">
+                <div class="card-header bg-secondary">
+                    <h3> Informações da Conta</h3>
+                </div>
+                <div class="card-body">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>Status da Conta:</strong>
+                            <span class="badge badge-success">Ativa</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Data de Cadastro:</strong>
+                            <span>{{ usuario.data_cadastro.strftime('%d/%m/%Y às %H:%M') if usuario.data_cadastro else 'N/A' }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ações -->
+            <div class="card">
+                <div class="card-header bg-dark">
+                    <h3> Ações</h3>
+                </div>
+                <div class="card-body">
+                    <div class="action-grid">
+                        <a href="{{ url_for('profissional.configuracoes') }}" class="btn btn-primary">
+                             Configurações do Perfil
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Excluir Conta -->
+            <div class="card">
+                <div class="card-header bg-danger">
+                    <h3> Excluir Conta</h3>
+                </div>
+                <div class="card-body">
+                    <div class="warning-box warning-danger">
+                        <div class="warning-icon">⚠️</div>
+                        <div class="warning-content">
+                            <h4>Excluir Conta Permanentemente</h4>
+                            <p>Ao excluir sua conta, todos os seus dados serão removidos permanentemente:</p>
+                            <ul>
+                                <li>Seus dados pessoais</li>
+                                <li>Seu perfil profissional</li>
+                                <li>Histórico de agendamentos</li>
+                                <li>Informações de disponibilidade</li>
+                            </ul>
+                            <p><strong>Esta ação não pode ser desfeita.</strong></p>
+                            
+                            <form method="POST" action="{{ url_for('profissional.excluir_conta') }}" class="mt-3">
+                                <div class="input-group">
+                                    <label for="senha_confirmacao">Confirme sua senha:</label>
+                                    <input type="password" id="senha_confirmacao" name="senha_confirmacao" required 
+                                           placeholder="Digite sua senha para confirmar">
+                                </div>
+                                <button type="submit" class="btn btn-danger mt-2">
+                                     Excluir Minha Conta
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Homecare. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

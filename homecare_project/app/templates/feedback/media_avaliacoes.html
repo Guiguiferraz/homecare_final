@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação Enviada - Homecare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="paciente-page">
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='logo.jpg') }}" alt="Homecare">
+                </div>
+                <span>Homecare</span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('paciente.home') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('paciente.listar_agendamentos') }}" class="nav-link">Meus Agendamentos</a>
+                <a href="{{ url_for('avaliacao.minhas_avaliacoes') }}" class="nav-link active">Minhas Avaliações</a>
+                <a href="{{ url_for('paciente.perfil') }}" class="nav-link">Meu Perfil</a>
+                <a href="{{ url_for('auth.logout') }}" class="nav-link">Sair</a>
+                <div class="user-avatar">
+                    {{ session.get('usuario_nome', 'U')[0] }}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="success-container">
+                <div class="success-icon">⭐</div>
+                <h1>Avaliação Enviada!</h1>
+                <p class="success-message">Obrigado por compartilhar sua experiência. Sua avaliação ajuda a melhorar nossos serviços.</p>
+
+                <!-- Ações Rápidas -->
+                <div class="action-grid">
+                    <a href="{{ url_for('avaliacao.minhas_avaliacoes') }}" class="btn btn-primary">Ver Minhas Avaliações</a>
+                    <a href="{{ url_for('paciente.listar_agendamentos') }}" class="btn btn-outline">Avaliar Outro Atendimento</a>
+                    <a href="{{ url_for('paciente.home') }}" class="btn btn-secondary">Voltar para Home</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Homecare. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

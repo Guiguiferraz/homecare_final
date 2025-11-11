@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redefinir Senha | Homecare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="recovery-container">
+
+        <h2>Redefinir Senha</h2>
+
+        <p>Por favor, insira sua nova senha.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="messages"> {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            
+            <div class="input-group">
+                <label for="nova_senha">Nova senha:</label>
+                <input type="password" name="nova_senha" id="nova_senha" required>
+            </div>
+
+            <div class="input-group">
+                <label for="confirmar_senha">Confirmar senha:</label>
+                <input type="password" name="confirmar_senha" id="confirmar_senha" required>
+            </div>
+
+            <button type="submit" class="btn-submit">Redefinir Senha</button>
+        </form>
+
+        <a href="{{ url_for('auth.login') }}" class="back-link">Voltar para o login</a>
+    </div>
+</body>
+</html>

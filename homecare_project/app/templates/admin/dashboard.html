@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - HomeCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-page">
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='logo.jpg') }}" alt="HomeCare Logo">
+                </div>
+                <span>HomeCare Admin</span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('admin.dashboard') }}" class="nav-link active">Dashboard</a>
+                <a href="{{ url_for('admin.listar_profissionais') }}" class="nav-link">Profissionais</a>
+                <a href="{{ url_for('auth.logout') }}" class="nav-link">Sair</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Dashboard Administrativo</h1>
+                <p>Gerencie os profissionais do sistema</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Estatísticas -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Profissionais</h3>
+                    <h2>{{ estatisticas.total_profissionais }}</h2>
+                </div>
+                <div class="stat-card stat-success">
+                    <h3>Ativos</h3>
+                    <h2>{{ estatisticas.profissionais_ativos }}</h2>
+                </div>
+                <div class="stat-card stat-warning">
+                    <h3>Pendentes</h3>
+                    <h2>{{ estatisticas.profissionais_pendentes }}</h2>
+                </div>
+                <div class="stat-card stat-danger">
+                    <h3>Inativos</h3>
+                    <h2>{{ estatisticas.profissionais_inativos }}</h2>
+                </div>
+            </div>
+
+            <!-- Profissionais Pendentes -->
+            {% if profissionais_pendentes %}
+            <div class="card">
+                <div class="card-header bg-warning">
+                    <h3>⏳ Profissionais Aguardando Validação</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Tipo</th>
+                                    <th>Registro</th>
+                                    <th>Especialidade</th>
+                                    <th>Data Cadastro</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for profissional in profissionais_pendentes %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ profissional.nome_completo }}</strong>
+                                        <br>
+                                        <small class="text-muted">{{ profissional.usuario.email }}</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-{{ profissional.tipo_profissional }}">
+                                            {{ profissional.tipo_profissional|title }}
+                                        </span>
+                                    </td>
+                                    <td>{{ profissional.registro_profissional }}</td>
+                                    <td>{{ profissional.especialidade }}</td>
+                                    <td>{{ profissional.data_criacao.strftime('%d/%m/%Y') }}</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <!-- ✅ CORRIGIDO: usa pagina_validar_profissional -->
+                                            <a href="{{ url_for('admin.pagina_validar_profissional', id=profissional.id) }}" 
+                                               class="btn btn-sm btn-primary">Validar</a>
+                                            <a href="{{ url_for('admin.visualizar_profissional', id=profissional.id) }}" 
+                                               class="btn btn-sm btn-secondary">Ver</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="card">
+                <div class="card-body">
+                    <div class="empty-state">
+                        <h3>✅ Nenhum profissional pendente</h3>
+                        <p>Todos os profissionais foram validados.</p>
+                        <a href="{{ url_for('admin.listar_profissionais') }}" class="btn btn-primary">Ver todos os profissionais</a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Ações Rápidas -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>🚀 Ações Rápidas</h3>
+                </div>
+                <div class="card-body">
+                    <div class="action-grid">
+                        <a href="{{ url_for('admin.listar_profissionais') }}" class="btn btn-primary">
+                            👨‍⚕️ Ver Todos os Profissionais
+                        </a>
+                        <a href="{{ url_for('admin.listar_profissionais') }}?status=pendente" class="btn btn-warning">
+                            ⏳ Ver Pendentes
+                        </a>
+                        <a href="{{ url_for('auth.logout') }}" class="btn btn-secondary">
+                            🚪 Sair
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

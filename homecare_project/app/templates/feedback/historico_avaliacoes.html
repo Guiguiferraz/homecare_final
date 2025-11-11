@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Avaliações - Homecare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="paciente-page">
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='logo.jpg') }}" alt="Homecare">
+                </div>
+                <span>Homecare</span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('paciente.home') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('paciente.listar_agendamentos') }}" class="nav-link">Meus Agendamentos</a>
+                <a href="{{ url_for('avaliacao.minhas_avaliacoes') }}" class="nav-link active">Minhas Avaliações</a>
+                <a href="{{ url_for('paciente.perfil') }}" class="nav-link">Meu Perfil</a>
+                <a href="{{ url_for('auth.logout') }}" class="nav-link">Sair</a>
+                <div class="user-avatar">
+                    {{ session.get('usuario_nome', 'U')[0] }}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Minhas Avaliações</h1>
+                <div class="header-actions">
+                    <a href="{{ url_for('paciente.listar_agendamentos') }}" class="btn btn-primary">Avaliar Atendimento</a>
+                </div>
+            </div>
+
+            <!-- Estatísticas -->
+            <div class="stats-grid">
+                <div class="stat-card stat-primary">
+                    <h3>Avaliações Realizadas</h3>
+                    <h2>{{ estatisticas.total }}</h2>
+                </div>
+                <div class="stat-card stat-warning">
+                    <h3>Média das Minhas Notas</h3>
+                    <h2>{{ estatisticas.media }}</h2>
+                </div>
+                <div class="stat-card stat-success">
+                    <h3>Profissionais Avaliados</h3>
+                    <h2>{{ estatisticas.profissionais }}</h2>
+                </div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="card">
+                <div class="card-body">
+                    <form method="GET" class="filter-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="filtro_profissional">Profissional</label>
+                                <select id="filtro_profissional" name="profissional">
+                                    <option value="">Todos</option>
+                                    {% for avaliacao in avaliacoes %}
+                                    <option value="{{ avaliacao.profissional.id }}">{{ avaliacao.profissional.nome_completo }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="filtro_nota">Nota</label>
+                                <select id="filtro_nota" name="nota">
+                                    <option value="">Todas</option>
+                                    <option value="5">⭐ 5 Estrelas</option>
+                                    <option value="4">⭐ 4 Estrelas</option>
+                                    <option value="3">⭐ 3 Estrelas</option>
+                                    <option value="2">⭐ 2 Estrelas</option>
+                                    <option value="1">⭐ 1 Estrela</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="filtro_data">Período</label>
+                                <input type="month" id="filtro_data" name="data">
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-outline">Filtrar</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Lista de Avaliações -->
+            <div class="card">
+                <div class="card-body">
+                    <div class="avaliacoes-list">
+                        {% for avaliacao in avaliacoes %}
+                        <div class="avaliacao-item">
+                            <div class="avaliacao-header">
+                                <div class="profissional-info">
+                                    <div class="profissional-avatar">
+                                        {{ avaliacao.profissional.nome_completo[0] }}
+                                    </div>
+                                    <div class="profissional-details">
+                                        <h4>{{ avaliacao.profissional.nome_completo }}</h4>
+                                        <p>{{ avaliacao.profissional.especialidade }} • {{ avaliacao.data_avaliacao.strftime('%d/%m/%Y') }}</p>
+                                    </div>
+                                </div>
+                                <div class="avaliacao-nota">
+                                    <span class="nota">{{ "%.1f"|format(avaliacao.nota) }}</span>
+                                    <div class="stars">
+                                        {% for i in range(5) %}
+                                            {% if i < avaliacao.nota %}
+                                                <span class="star">★</span>
+                                            {% else %}
+                                                <span class="star empty">★</span>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="avaliacao-content">
+                                {% if avaliacao.comentario %}
+                                <div class="comentario">
+                                    <p>{{ avaliacao.comentario }}</p>
+                                </div>
+                                {% endif %}
+                                
+                                {% if avaliacao.pontualidade or avaliacao.comunicacao or avaliacao.conhecimento or avaliacao.empatia %}
+                                <div class="categorias">
+                                    {% if avaliacao.pontualidade %}
+                                    <div class="categoria">
+                                        <span>Pontualidade:</span>
+                                        <span class="badge {% if avaliacao.pontualidade >= 4 %}badge-success{% elif avaliacao.pontualidade >= 3 %}badge-warning{% else %}badge-danger{% endif %}">
+                                            {{ ["Péssima", "Ruim", "Regular", "Boa", "Excelente"][avaliacao.pontualidade - 1] }}
+                                        </span>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if avaliacao.comunicacao %}
+                                    <div class="categoria">
+                                        <span>Comunicação:</span>
+                                        <span class="badge {% if avaliacao.comunicacao >= 4 %}badge-success{% elif avaliacao.comunicacao >= 3 %}badge-warning{% else %}badge-danger{% endif %}">
+                                            {{ ["Péssima", "Ruim", "Regular", "Boa", "Excelente"][avaliacao.comunicacao - 1] }}
+                                        </span>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if avaliacao.conhecimento %}
+                                    <div class="categoria">
+                                        <span>Conhecimento:</span>
+                                        <span class="badge {% if avaliacao.conhecimento >= 4 %}badge-success{% elif avaliacao.conhecimento >= 3 %}badge-warning{% else %}badge-danger{% endif %}">
+                                            {{ ["Péssimo", "Ruim", "Regular", "Bom", "Excelente"][avaliacao.conhecimento - 1] }}
+                                        </span>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if avaliacao.empatia %}
+                                    <div class="categoria">
+                                        <span>Empatia:</span>
+                                        <span class="badge {% if avaliacao.empatia >= 4 %}badge-success{% elif avaliacao.empatia >= 3 %}badge-warning{% else %}badge-danger{% endif %}">
+                                            {{ ["Péssima", "Ruim", "Regular", "Boa", "Excelente"][avaliacao.empatia - 1] }}
+                                        </span>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                                
+                                {% if avaliacao.recomendacao %}
+                                <div class="recomendacao">
+                                    <span class="recomendacao-label">Recomendação:</span>
+                                    <span class="badge {% if avaliacao.recomendacao == 'sim' %}badge-success{% else %}badge-warning{% endif %}">
+                                        {{ "Sim, com certeza" if avaliacao.recomendacao == "sim" else "Talvez" }}
+                                    </span>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="empty-state">
+                            <p>Nenhuma avaliação encontrada.</p>
+                            <a href="{{ url_for('paciente.listar_agendamentos') }}" class="btn btn-primary">Avaliar Primeiro Atendimento</a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Homecare. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

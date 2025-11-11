@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Pacientes - Homecare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="profissional-page">
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='logo.jpg') }}" alt="Homecare" style="width: 100%; border-radius: 8px;">
+                </div>
+                <span>Homecare</span>
+            </div>
+             <div class="nav-links">
+                <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('paciente.lista_pacientes') }}" class="nav-link active">Pacientes</a>
+                <a href="{{ url_for('profissional.lista_profissionais') }}" class="nav-link">Profissionais</a>
+                <a href="{{ url_for('paciente.perfil') }}" class="nav-link">Meu Perfil</a>
+                <a href="{{ url_for('auth.logout') }}" class="nav-link">Sair</a>
+            </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Cabeçalho -->
+            <div class="page-header">
+                <h1>Meus Pacientes</h1>
+                <p>Pacientes que você está atendendo ou irá atender</p>
+            </div>
+
+            <!-- Filtros -->
+            <div class="filters-section">
+                <div class="search-box">
+                    <input type="text" placeholder="Buscar paciente por nome...">
+                    <button type="button">Buscar</button>
+                </div>
+                
+                <div class="filter-options">
+                    <select>
+                        <option value="">Todos os Status</option>
+                        <option value="ativo">Ativos</option>
+                        <option value="finalizado">Finalizados</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Lista de Pacientes -->
+            <div class="professionals-grid">
+                {% for paciente in pacientes %}
+                <div class="professional-card">
+                    <div class="professional-header">
+                        <div class="avatar">{{ paciente.nome_completo[0] }}{{ paciente.nome_completo.split(' ')[1][0] if paciente.nome_completo.split(' ')|length > 1 else '' }}</div>
+                        <div class="professional-info">
+                            <h3>{{ paciente.nome_completo }}</h3>
+                            <p class="specialty">
+                                {{ paciente.data_nascimento.strftime('%d/%m/%Y') }} • 
+                                {{ paciente.genero|title if paciente.genero else 'Não informado' }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="professional-details">
+                        <div class="detail-item">
+                            <strong>📞 Contato:</strong>
+                            <span>{{ paciente.telefone or 'Não informado' }}</span>
+                        </div>
+                        {% if paciente.endereco %}
+                        <div class="detail-item">
+                            <strong>📍 Endereço:</strong>
+                            <span>{{ paciente.endereco }}</span>
+                        </div>
+                        {% endif %}
+                        {% if paciente.medicamentos_uso %}
+                        <div class="detail-item">
+                            <strong>💊 Medicamentos:</strong>
+                            <span>{{ paciente.medicamentos_uso }}</span>
+                        </div>
+                        {% endif %}
+                        {% if paciente.alergias %}
+                        <div class="detail-item">
+                            <strong>⚠️ Alergias:</strong>
+                            <span>{{ paciente.alergias }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="professional-actions">
+                        <a href="{{ url_for('profissional.ver_prontuario', paciente_id=paciente.id) }}" class="btn btn-outline">
+                            📋 Ver Prontuário
+                        </a>
+                        <a href="{{ url_for('agendamento.novo_agendamento') }}?paciente_id={{ paciente.id }}" class="btn btn-primary">
+                            📅 Agendar Visita
+                        </a>
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <h3>Nenhum paciente encontrado</h3>
+                    <p>Você ainda não tem pacientes atribuídos.</p>
+                    <a href="{{ url_for('home') }}" class="btn btn-primary">Voltar ao Início</a>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Estatísticas -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <strong>{{ pacientes|length }}</strong>
+                    <span>Pacientes Ativos</span>
+                </div>
+                <div class="stat-item">
+                    <strong>{{ agendamentos_este_mes }}</strong>
+                    <span>Visitas Este Mês</span>
+                </div>
+                <div class="stat-item">
+                    <strong>{{ total_atendimentos }}</strong>
+                    <span>Total de Atendimentos</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Homecare. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

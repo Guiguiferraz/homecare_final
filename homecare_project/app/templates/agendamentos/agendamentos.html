@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Agendamentos - Homecare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-page">
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='logo.jpg') }}" alt="Homecare" style="width: 100%; border-radius: 8px;" onerror="this.style.display='none'">
+                </div>
+                <span>HomeCare</span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}" class="nav-link">Início</a>
+                <a href="{{ url_for('paciente.lista_pacientes') }}" class="nav-link">Pacientes</a>
+                
+                <!-- CORREÇÃO: Usando a rota principal de agendamentos do agendamento_bp -->
+                <a href="{{ url_for('agendamento.listar_agendamentos') }}" class="nav-link active">Agendamentos</a>
+                
+                <!-- AVISO: Este link pode quebrar se a rota não existir -->
+                <a href="{{ url_for('profissional.lista_profissionais') }}" class="nav-link">Profissionais</a>
+                
+                <a href="{{ url_for('paciente.perfil') }}" class="nav-link">Configurações</a>
+                <div class="user-avatar">{{ session.get('usuario_nome', 'JS')[:2] | upper }}</div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Meus Agendamentos</h1>
+                
+                <!-- ✅ CORREÇÃO: Botão reativado! -->
+                <a href="{{ url_for('agendamento.novo_agendamento') }}" class="btn btn-primary">➕ Novo Agendamento</a>
+            </div>
+
+            <!-- Lista de Agendamentos -->
+            <div class="card">
+                <div class="card-body">
+                    <div class="agendamentos-list">
+                        {% if agendamentos %}
+                        {% for agendamento in agendamentos %}
+                        <div class="agendamento-item
+                                {% if agendamento.status == 'agendado' %}agendamento-futuro{% endif %}
+                                {% if agendamento.status == 'realizado' %}agendamento-realizado{% endif %}
+                                {% if agendamento.status == 'cancelado' %}agendamento-cancelado{% endif %}">
+                            
+                            <div class="agendamento-header">
+                                <div class="agendamento-info">
+                                    <h3>
+                                        {% if agendamento.tipo_atendimento == 'teleconsulta' %}
+                                            Teleconsulta com {{ agendamento.profissional.nome_completo if agendamento.profissional else 'N/A' }}
+                                        {% else %}
+                                            Consulta com {{ agendamento.profissional.nome_completo if agendamento.profissional else 'N/A' }}
+                                        {% endif %}
+                                    </h3>
+                                    <div class="agendamento-meta">
+                                        <span class="badge 
+                                            {% if agendamento.status == 'agendado' %}badge-agendado{% endif %}
+                                            {% if agendamento.status == 'realizado' %}badge-realizado{% endif %}
+                                            {% if agendamento.status == 'cancelado' %}badge-cancelado{% endif %}">
+                                            {{ agendamento.status|capitalize }}
+                                        </span>
+                                        <span class="badge 
+                                            {% if agendamento.tipo_atendimento == 'domiciliar' %}badge-domiciliar{% else %}badge-teleconsulta{% endif %}">
+                                            {% if agendamento.tipo_atendimento == 'domiciliar' %}🏠 Domiciliar{% else %}💻 Teleconsulta{% endif %}
+                                        </span>
+                                        <span class="data">{{ agendamento.data_hora.strftime('%d/%m/%Y às %H:%M') }}</span>
+                                    </div>
+                                </div>
+                                <div class="agendamento-actions">
+                                    <!-- ✅ CORREÇÃO: Botão reativado! -->
+                                    <a href="{{ url_for('agendamento.detalhes_agendamento', id=agendamento.id) }}" class="btn btn-sm btn-view">👁️ Detalhes</a>
+                                    
+                                    <!-- ✅ CORREÇÃO: Botão reativado! -->
+                                    <a href="{{ url_for('agendamento.novo_agendamento', reagendar_id=agendamento.id) }}" class="btn btn-sm btn-edit">📅 Reagendar</a>
+                                    
+                                    {% if agendamento.status != 'cancelado' %}
+                                    <!-- ✅ CORREÇÃO: Formulário reativado! -->
+                                    <form action="{{ url_for('agendamento.cancelar', id=agendamento.id) }}" method="POST" style="display: inline;">
+                                        <button type="submit" class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Tem certeza que deseja cancelar este agendamento?')">❌ Cancelar</button>
+                                    </form>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="agendamento-details">
+                                <p><strong>Motivo:</strong> {{ agendamento.motivo_consulta | truncate(100) }}</p>
+                                <p><strong>Endereço:</strong> {{ agendamento.endereco_atendimento | truncate(100) }}</p>
+                                {% if agendamento.tipo_atendimento == 'teleconsulta' %}
+                                    <p><strong>Link:</strong> <a href="#">Entrar na videochamada</a></p>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                        {% else %}
+                        <p>Nenhum agendamento encontrado.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 HomeCare - Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
+

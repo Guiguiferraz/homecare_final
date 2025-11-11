@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validar Código | Homecare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Validar Código</h2>
+        <p>Digite o código de 6 dígitos enviado para: <strong>{{ email }}</strong></p>
+
+        <form action="{{ url_for('auth.validar_codigo', email=email) }}" method="POST">
+            <div class="form-group">
+                <label for="codigo">Código de verificação:</label>
+                <input type="text" id="codigo" name="codigo" 
+                       maxlength="6" required placeholder="123456"
+                       pattern="[0-9]{6}" title="Digite o código de 6 dígitos">
+            </div>
+
+            <button type="submit" class="btn">Validar Código</button>
+        </form>
+
+        <p><a href="{{ url_for('auth.recuperar_senha') }}">↩ Voltar e solicitar novo código</a></p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="messages">
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Agendamento - Homecare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="paciente-page">
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='logo.jpg') }}" alt="Homecare">
+                </div>
+                <span>Homecare</span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('agendamento.listar_agendamentos') }}" class="nav-link active">Meus Agendamentos</a>
+                <a href="{{ url_for('paciente.perfil') }}" class="nav-link">Meu Perfil</a>
+                <a href="{{ url_for('auth.logout') }}" class="nav-link">Sair</a>
+                <div class="user-avatar">
+                    {{ session.get('usuario_nome', 'U')[0] | upper }}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Detalhes do Agendamento</h1>
+                <a href="{{ url_for('agendamento.listar_agendamentos') }}" class="btn btn-secondary">Voltar para Agendamentos</a>
+            </div>
+
+            <div class="row">
+                <div class="col-main">
+                    <!-- Informações do Agendamento -->
+                    <div class="card">
+                        <div class="card-header bg-primary">
+                            <h3>📅 Informações do Agendamento</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <strong>Status:</strong>
+                                    <span class="badge badge-agendado">Agendado</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Data e Hora:</strong>
+                                    <span>15/12/2024 às 14:00</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Tipo de Atendimento:</strong>
+                                    <span class="badge badge-domiciliar">🏠 Atendimento Domiciliar</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Duração Estimada:</strong>
+                                    <span>45 minutos</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Informações do Profissional -->
+                    <div class="card">
+                        <div class="card-header bg-info">
+                            <h3>👨‍⚕️ Profissional</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="professional-info">
+                                <div class="professional-avatar">
+                                    D
+                                </div>
+                                <div class="professional-details">
+                                    <h4>Dr. Daniel Silva</h4>
+                                    <p>Cardiologista</p>
+                                    <div class="professional-meta">
+                                        <span class="rating">★ 4.8 (156 avaliações)</span>
+                                        <span class="registro">CRM/SP 123456</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="professional-contact">
+                                <p><strong>Especialidade:</strong> Cardiologia</p>
+                                <p><strong>Anos de Experiência:</strong> 15 anos</p>
+                                <p><strong>Formação:</strong> USP - Universidade de São Paulo</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detalhes da Consulta -->
+                    <div class="card">
+                        <div class="card-header bg-success">
+                            <h3>📝 Detalhes da Consulta</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-item">
+                                <strong>Motivo da Consulta:</strong>
+                                <p>Acompanhamento cardiológico regular para controle de pressão arterial e avaliação de medicamentos.</p>
+                            </div>
+                            <div class="info-item">
+                                <strong>Sintomas Relatados:</strong>
+                                <p>Nenhum sintoma específico relatado. Consulta de rotina.</p>
+                            </div>
+                            <div class="info-item">
+                                <strong>Observações:</strong>
+                                <p>Trazer últimos exames de sangue e eletrocardiograma.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Local do Atendimento -->
+                    <div class="card">
+                        <div class="card-header bg-warning">
+                            <h3>🏠 Local do Atendimento</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-item">
+                                <strong>Endereço:</strong>
+                                <p>Rua das Flores, 123 - Apto 45<br>
+                                Jardim das Acácias<br>
+                                São Paulo - SP<br>
+                                CEP: 01234-567</p>
+                            </div>
+                            <div class="info-item">
+                                <strong>Instruções:</strong>
+                                <p>Prédio com portaria 24h. Favor avisar na chegada.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sidebar">
+                    <!-- Ações -->
+                    <div class="card">
+                        <div class="card-header bg-dark">
+                            <h3>🔧 Ações</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="action-grid">
+                                <a href="{{ url_for('agendamento.novo_agendamento') }}" class="btn btn-primary">🔄 Reagendar</a>
+                                <form action="{{ url_for('agendamento.cancelar', id=1) }}" method="POST" style="display: inline; width: 100%;">
+                                    <button type="submit" class="btn btn-danger" onclick="return confirm('Tem certeza que deseja cancelar este agendamento?')" style="width: 100%; margin-bottom: 10px;">❌ Cancelar</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lembretes -->
+                    <div class="card">
+                        <div class="card-header bg-purple">
+                            <h3>⏰ Lembretes</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="reminder-list">
+                                <div class="reminder-item">
+                                    <span class="reminder-icon">📧</span>
+                                    <div>
+                                        <strong>Confirmação por E-mail</strong>
+                                        <small>Enviado em 10/12/2024</small>
+                                    </div>
+                                </div>
+                                <div class="reminder-item">
+                                    <span class="reminder-icon">📱</span>
+                                    <div>
+                                        <strong>Lembrete por SMS</strong>
+                                        <small>Será enviado 1 hora antes</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Informações Importantes -->
+                    <div class="card">
+                        <div class="card-header bg-secondary">
+                            <h3>ℹ️ Informações</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-list">
+                                <div class="info-tip">
+                                    <strong>Chegar com antecedência</strong>
+                                    <p>Recomendado estar preparado 15 minutos antes</p>
+                                </div>
+                                <div class="info-tip">
+                                    <strong>Documentos necessários</strong>
+                                    <p>RG, cartão do plano (se houver) e exames recentes</p>
+                                </div>
+                                <div class="info-tip">
+                                    <strong>Cancelamento</strong>
+                                    <p>Cancelar com até 2 horas de antecedência</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Homecare. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

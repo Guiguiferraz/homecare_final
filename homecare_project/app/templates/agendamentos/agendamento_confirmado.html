@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento Confirmado - Homecare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="paciente-page">
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='logo.jpg') }}" alt="Homecare">
+                </div>
+                <span>Homecare</span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('agendamento.listar_agendamentos') }}" class="nav-link active">Meus Agendamentos</a>
+                <a href="{{ url_for('paciente.perfil') }}" class="nav-link">Meu Perfil</a>
+                <a href="{{ url_for('auth.logout') }}" class="nav-link">Sair</a>
+                <div class="user-avatar">
+                    {{ session.get('usuario_nome', 'M')[0] | upper }}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="success-container">
+                <div class="success-icon">✅</div>
+                <h1>Agendamento Confirmado!</h1>
+                <p class="success-message">Seu agendamento foi realizado com sucesso.</p>
+
+                <!-- Resumo do Agendamento -->
+                <div class="card success-card">
+                    <div class="card-body">
+                        <h3>📅 Resumo do Agendamento</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <strong>Profissional:</strong>
+                                <span>Dr. Daniel Silva - Cardiologista</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Data e Hora:</strong>
+                                <span>15/12/2024 às 14:00</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Tipo de Atendimento:</strong>
+                                <span class="badge badge-domiciliar">🏠 Atendimento Domiciliar</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Endereço:</strong>
+                                <span>Rua das Flores, 123 - São Paulo/SP</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Código do Agendamento:</strong>
+                                <span class="codigo-agendamento">HC202412151400</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Próximos Passos -->
+                <div class="card">
+                    <div class="card-header bg-info">
+                        <h3>📋 Próximos Passos</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="steps-list">
+                            <div class="step-item">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <strong>Confirmação por E-mail</strong>
+                                    <p>Você receberá um e-mail com todos os detalhes do agendamento em instantes.</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <strong>Lembrete</strong>
+                                    <p>Enviaremos um lembrete por SMS 1 hora antes do atendimento.</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <strong>Preparação</strong>
+                                    <p>Para atendimento domiciliar, esteja no local no horário agendado.</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <strong>Documentos</strong>
+                                    <p>Tenha em mãos RG e exames recentes, se houver.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ações Rápidas -->
+                <div class="action-grid">
+                    <a href="{{ url_for('agendamento.listar_agendamentos') }}" class="btn btn-primary">Ver Meus Agendamentos</a>
+                    <a href="{{ url_for('agendamento.novo_agendamento') }}" class="btn btn-outline">Fazer Outro Agendamento</a>
+                    <a href="{{ url_for('home') }}" class="btn btn-secondary">Voltar para Home</a>
+                </div>
+
+                <!-- Informações de Contato -->
+                <div class="card">
+                    <div class="card-header bg-secondary">
+                        <h3>📞 Precisa de Ajuda?</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="contact-info">
+                            <p><strong>Central de Atendimento:</strong> (11) 3003-3030</p>
+                            <p><strong>WhatsApp:</strong> (11) 99999-9999</p>
+                            <p><strong>E-mail:</strong> atendimento@homecare.com</p>
+                            <p><strong>Horário de Atendimento:</strong> Segunda a Sexta, 8h às 18h</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Homecare. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

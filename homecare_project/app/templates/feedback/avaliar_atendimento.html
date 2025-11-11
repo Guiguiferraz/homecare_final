@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliar Atendimento - Homecare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="paciente-page">
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='logo.jpg') }}" alt="Homecare">
+                </div>
+                <span>Homecare</span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('paciente.home') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('paciente.listar_agendamentos') }}" class="nav-link">Meus Agendamentos</a>
+                <a href="{{ url_for('paciente.perfil') }}" class="nav-link">Meu Perfil</a>
+                <a href="{{ url_for('auth.logout') }}" class="nav-link">Sair</a>
+                <div class="user-avatar">
+                    {{ session.get('usuario_nome', 'U')[0] }}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Avaliar Atendimento</h1>
+                <a href="{{ url_for('paciente.listar_agendamentos') }}" class="btn btn-secondary">Voltar</a>
+            </div>
+
+            <!-- Informações do Atendimento -->
+            <div class="card">
+                <div class="card-header bg-info">
+                    <h3>📅 Atendimento Realizado</h3>
+                </div>
+                <div class="card-body">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>Profissional:</strong>
+                            <span>{{ agendamento.profissional.nome_completo }} - {{ agendamento.profissional.especialidade }}</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Data do Atendimento:</strong>
+                            <span>{{ agendamento.data_hora.strftime('%d/%m/%Y às %H:%M') }}</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Tipo:</strong>
+                            <span class="badge badge-domiciliar">🏠 {{ agendamento.tipo_atendimento|title }}</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Motivo:</strong>
+                            <span>{{ agendamento.motivo_consulta }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form action="{{ url_for('avaliacao.avaliar_atendimento', agendamento_id=agendamento.id) }}" method="POST" class="card">
+                <div class="card-body">
+                    <!-- Avaliação do Profissional -->
+                    <div class="form-section">
+                        <h3 class="section-title">⭐ Avalie o Profissional</h3>
+                        
+                        <div class="rating-section">
+                            <label class="required-field">Como você avalia este atendimento?</label>
+                            <div class="star-rating">
+                                <input type="radio" id="star5" name="avaliacao" value="5" required>
+                                <label for="star5">★</label>
+                                <input type="radio" id="star4" name="avaliacao" value="4">
+                                <label for="star4">★</label>
+                                <input type="radio" id="star3" name="avaliacao" value="3">
+                                <label for="star3">★</label>
+                                <input type="radio" id="star2" name="avaliacao" value="2">
+                                <label for="star2">★</label>
+                                <input type="radio" id="star1" name="avaliacao" value="1">
+                                <label for="star1">★</label>
+                            </div>
+                            <div class="rating-labels">
+                                <span>Péssimo</span>
+                                <span>Excelente</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Avaliação por Categorias -->
+                    <div class="form-section">
+                        <h3 class="section-title">📊 Avaliação Detalhada (Opcional)</h3>
+                        
+                        <div class="category-ratings">
+                            <div class="category-item">
+                                <label>Pontualidade</label>
+                                <select name="pontualidade">
+                                    <option value="">Não avaliar</option>
+                                    <option value="5">Excelente</option>
+                                    <option value="4">Bom</option>
+                                    <option value="3">Regular</option>
+                                    <option value="2">Ruim</option>
+                                    <option value="1">Péssimo</option>
+                                </select>
+                            </div>
+                            
+                            <div class="category-item">
+                                <label>Comunicação</label>
+                                <select name="comunicacao">
+                                    <option value="">Não avaliar</option>
+                                    <option value="5">Excelente</option>
+                                    <option value="4">Bom</option>
+                                    <option value="3">Regular</option>
+                                    <option value="2">Ruim</option>
+                                    <option value="1">Péssimo</option>
+                                </select>
+                            </div>
+                            
+                            <div class="category-item">
+                                <label>Conhecimento Técnico</label>
+                                <select name="conhecimento">
+                                    <option value="">Não avaliar</option>
+                                    <option value="5">Excelente</option>
+                                    <option value="4">Bom</option>
+                                    <option value="3">Regular</option>
+                                    <option value="2">Ruim</option>
+                                    <option value="1">Péssimo</option>
+                                </select>
+                            </div>
+                            
+                            <div class="category-item">
+                                <label>Empatia</label>
+                                <select name="empatia">
+                                    <option value="">Não avaliar</option>
+                                    <option value="5">Excelente</option>
+                                    <option value="4">Bom</option>
+                                    <option value="3">Regular</option>
+                                    <option value="2">Ruim</option>
+                                    <option value="1">Péssimo</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comentários -->
+                    <div class="form-section">
+                        <h3 class="section-title">💬 Comentários (Opcional)</h3>
+                        
+                        <div class="form-group">
+                            <label for="comentario_geral">Compartilhe sua experiência</label>
+                            <textarea id="comentario_geral" name="comentario_geral" rows="4" placeholder="Conte como foi seu atendimento, o que mais gostou ou sugestões de melhoria..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Recomendação -->
+                    <div class="form-section">
+                        <h3 class="section-title">👍 Recomendação</h3>
+                        
+                        <div class="form-group">
+                            <label class="required-field">Você recomendaria este profissional?</label>
+                            <div class="radio-group-horizontal">
+                                <label class="radio-option">
+                                    <input type="radio" name="recomendacao" value="sim" required>
+                                    <span>Sim, com certeza</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="recomendacao" value="talvez">
+                                    <span>Talvez</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="recomendacao" value="nao">
+                                    <span>Provavelmente não</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Enviar Avaliação</button>
+                        <a href="{{ url_for('paciente.listar_agendamentos') }}" class="btn btn-secondary">Avaliar Depois</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Homecare. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Script para estrelas interativas
+        document.addEventListener('DOMContentLoaded', function() {
+            const stars = document.querySelectorAll('.star-rating input');
+            const labels = document.querySelectorAll('.star-rating label');
+            
+            stars.forEach((star, index) => {
+                star.addEventListener('change', function() {
+                    // Remove todas as classes ativas
+                    labels.forEach(label => label.classList.remove('active'));
+                    
+                    // Adiciona classe ativa até a estrela selecionada
+                    for (let i = 0; i <= index; i++) {
+                        labels[i].classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

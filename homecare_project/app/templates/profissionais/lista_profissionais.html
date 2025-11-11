@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encontrar Profissionais - HomeCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="lista-profissionais-page">
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo">HC</div>
+                <span>HomeCare</span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}" class="nav-link">Início</a>
+                <a href="{{ url_for('profissional.lista_profissionais') }}" class="nav-link active">Profissionais</a>
+                <a href="{{ url_for('agendamento.listar_agendamentos') }}" class="nav-link">Agendamentos</a>
+                <a href="{{ url_for('paciente.perfil') }}" class="nav-link">Meu Perfil</a>
+            </div>
+            <div class="user-menu">
+                <a href="{{ url_for('profissional.meu_perfil') }}" class="user-avatar">U</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Encontrar Profissionais</h1>
+                <p>Escolha o profissional ideal para seu atendimento</p>
+            </div>
+
+            <div class="filters-section">
+                <div class="search-box">
+                    <input type="text" placeholder="Buscar por nome ou especialidade...">
+                    <button type="button">Buscar</button>
+                </div>
+                
+                <div class="filter-options">
+                    <select>
+                        <option value="">Todas Especialidades</option>
+                        <option value="medicina">Medicina</option>
+                        <option value="enfermagem">Enfermagem</option>
+                        <option value="fisioterapia">Fisioterapia</option>
+                    </select>
+                    
+                    <select>
+                        <option value="">Todos os Dias</option>
+                        <option value="segunda">Segunda-feira</option>
+                        <option value="terca">Terça-feira</option>
+                        <option value="quarta">Quarta-feira</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="professionals-grid">
+                <div class="professional-card">
+                    <div class="professional-header">
+                        <div class="avatar">DS</div>
+                        <div class="info">
+                            <h3>Dr. Silva</h3>
+                            <p class="specialty">Cardiologista</p>
+                        </div>
+                    </div>
+
+                    <div class="professional-details">
+                        <div class="detail-item">
+                            <span>Registro: CRM-12345</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Telefone: (11) 9999-8888</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Avaliação: 4.8 ★</span>
+                        </div>
+                    </div>
+
+                    <div class="professional-actions">
+                        <a href="#" class="btn btn-outline">Ver Perfil</a>
+                        <a href="#" class="btn btn-primary">Agendar</a>
+                    </div>
+                </div>
+
+                <div class="professional-card">
+                    <div class="professional-header">
+                        <div class="avatar">MS</div>
+                        <div class="info">
+                            <h3>Dra. Santos</h3>
+                            <p class="specialty">Enfermeira</p>
+                        </div>
+                    </div>
+
+                    <div class="professional-details">
+                        <div class="detail-item">
+                            <span>Registro: COREN-54321</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Telefone: (11) 9777-6666</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Avaliação: 4.9 ★</span>
+                        </div>
+                    </div>
+
+                    <div class="professional-actions">
+                        <a href="#" class="btn btn-outline">Ver Perfil</a>
+                        <a href="#" class="btn btn-primary">Agendar</a>
+                    </div>
+                </div>
+
+                <div class="professional-card">
+                    <div class="professional-header">
+                        <div class="avatar">PC</div>
+                        <div class="info">
+                            <h3>Dr. Costa</h3>
+                            <p class="specialty">Fisioterapeuta</p>
+                        </div>
+                    </div>
+
+                    <div class="professional-details">
+                        <div class="detail-item">
+                            <span>Registro: CREFITO-98765</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Telefone: (11) 9555-4444</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Avaliação: 5.0 ★</span>
+                        </div>
+                    </div>
+
+                    <div class="professional-actions">
+                        <a href="#" class="btn btn-outline">Ver Perfil</a>
+                        <a href="#" class="btn btn-primary">Agendar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <strong>3</strong>
+                    <span>Profissionais Encontrados</span>
+                </div>
+                <div class="stat-item">
+                    <strong>24/7</strong>
+                    <span>Disponibilidade</span>
+                </div>
+                <div class="stat-item">
+                    <strong>96%</strong>
+                    <span>Avaliação Positiva</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 HomeCare - Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

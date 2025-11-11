@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo Agendamento - Homecare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="paciente-page">
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='logo.jpg') }}" alt="Homecare">
+                </div>
+                <span>Homecare</span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('agendamento.listar_agendamentos') }}" class="nav-link">Meus Agendamentos</a>
+                <a href="{{ url_for('paciente.perfil') }}" class="nav-link">Meu Perfil</a>
+                <a href="{{ url_for('auth.logout') }}" class="nav-link">Sair</a>
+                <div class="user-avatar">
+                    {{ session.get('usuario_nome', 'M')[0] | upper }}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Novo Agendamento</h1>
+                <a href="{{ url_for('agendamento.listar_agendamentos') }}" class="btn btn-secondary">Voltar</a>
+            </div>
+
+            <form action="{{ url_for('agendamento.novo_agendamento') }}" method="POST" class="card">
+                <div class="card-body">
+                    <!-- Tipo de Atendimento -->
+                    <div class="form-section">
+                        <h3 class="section-title">🎯 Tipo de Atendimento</h3>
+                        
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="tipo_atendimento" value="domiciliar" required>
+                                <div class="radio-content">
+                                    <span class="radio-icon">🏠</span>
+                                    <div>
+                                        <strong>Atendimento Domiciliar</strong>
+                                        <p>Profissional vai até sua residência</p>
+                                    </div>
+                                </div>
+                            </label>
+                            
+                            <label class="radio-option">
+                                <input type="radio" name="tipo_atendimento" value="teleconsulta" required>
+                                <div class="radio-content">
+                                    <span class="radio-icon">💻</span>
+                                    <div>
+                                        <strong>Teleconsulta</strong>
+                                        <p>Atendimento online por vídeo chamada</p>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Seleção de Profissional -->
+                    <div class="form-section">
+                        <h3 class="section-title">👨‍⚕️ Escolha o Profissional</h3>
+                        
+                        <div class="form-group">
+                            <label for="tipo_profissional" class="required-field">Tipo de Profissional</label>
+                            <select id="tipo_profissional" name="tipo_profissional" required>
+                                <option value="">Selecione o tipo...</option>
+                                <option value="medico">Médico</option>
+                                <option value="enfermeiro">Enfermeiro</option>
+                                <option value="fisioterapeuta">Fisioterapeuta</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profissional" class="required-field">Profissional</label>
+                            <select id="profissional" name="profissional_id" required>
+                                <option value="">Selecione o profissional...</option>
+                                {% if profissionais %}
+                                    {% for prof in profissionais %}
+                                    <option value="{{ prof.id }}">{{ prof.nome_completo }} - {{ prof.especialidade }} ★4.8</option>
+                                    {% endfor %}
+                                {% else %}
+                                    <option value="1">Dr. Daniel Silva - Cardiologista ★4.8</option>
+                                    <option value="2">Dr. Ana Costa - Clínico Geral ★4.9</option>
+                                    <option value="3">Enf. Maria Santos - UTI ★4.7</option>
+                                    <option value="4">Fisio. Carlos Oliveira - Ortopedia ★4.6</option>
+                                {% endif %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Data e Horário -->
+                    <div class="form-section">
+                        <h3 class="section-title">📅 Data e Horário</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+    <label for="data_agendamento" class="required-field">Data</label>
+    <input type="date" id="data_agendamento" name="data_agendamento" min="{{ hoje }}" required>
+</div>
+                            <div class="form-group">
+                                <label for="hora_agendamento" class="required-field">Horário</label>
+                                <select id="hora_agendamento" name="hora_agendamento" required>
+                                    <option value="">Selecione o horário...</option>
+                                    <option value="08:00">08:00</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="17:00">17:00</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detalhes do Atendimento -->
+                    <div class="form-section">
+                        <h3 class="section-title">📝 Detalhes do Atendimento</h3>
+                        
+                        <div class="form-group">
+                            <label for="motivo_consulta" class="required-field">Motivo da Consulta</label>
+                            <textarea id="motivo_consulta" name="motivo_consulta" rows="3" placeholder="Descreva o motivo da sua consulta..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sintomas">Sintomas (opcional)</label>
+                            <textarea id="sintomas" name="sintomas" rows="2" placeholder="Descreva seus sintomas, se houver..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="observacoes">Observações Adicionais (opcional)</label>
+                            <textarea id="observacoes" name="observacoes" rows="2" placeholder="Alguma informação adicional..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Endereço (apenas para domiciliar) -->
+                    <div class="form-section" id="endereco-section">
+                        <h3 class="section-title">🏠 Endereço para Atendimento</h3>
+                        
+                        <div class="form-group">
+                            <label for="endereco_atendimento">Endereço Completo</label>
+                            <textarea id="endereco_atendimento" name="endereco_atendimento" rows="3" placeholder="Rua, número, bairro, cidade - Estado"></textarea>
+                            <small class="field-info">Opcional - será usado o endereço do seu cadastro se não preenchido</small>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Confirmar Agendamento</button>
+                        <a href="{{ url_for('agendamento.listar_agendamentos') }}" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Homecare. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Mostrar/ocultar seção de endereço baseado no tipo de atendimento
+        document.querySelectorAll('input[name="tipo_atendimento"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const enderecoSection = document.getElementById('endereco-section');
+                if (this.value === 'domiciliar') {
+                    enderecoSection.style.display = 'block';
+                } else {
+                    enderecoSection.style.display = 'none';
+                }
+            });
+        });
+
+        // Inicialmente ocultar seção de endereço
+        document.getElementById('endereco-section').style.display = 'none';
+    </script>
+</body>
+</html>

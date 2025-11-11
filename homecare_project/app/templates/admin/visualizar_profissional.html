@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Daniel Silva - Homecare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-page">
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo">
+                    <img src="logo.jpg" alt="Homecare">
+                </div>
+                <span>Homecare Admin</span>
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="profissionais.html" class="nav-link active">Profissionais</a>
+                <a href="pacientes.html" class="nav-link">Pacientes</a>
+                <a href="login.html" class="nav-link">Sair</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1>Dr. Daniel Silva</h1>
+                    <p class="text-muted">Médico • Cardiologia</p>
+                </div>
+                <div>
+                    <a href="profissionais.html" class="btn btn-secondary">Voltar</a>
+                    <a href="editar_profissional.html" class="btn btn-primary">Editar</a>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Informações Principais -->
+                <div class="col-main">
+                    <!-- Informações Pessoais -->
+                    <div class="card">
+                        <div class="card-header bg-primary">
+                            <h3>👨‍⚕️ Informações Pessoais</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <strong>Nome Completo:</strong>
+                                    <span>Dr. Daniel Silva</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Data de Nascimento:</strong>
+                                    <span>15/05/1980 (43 anos)</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>CPF:</strong>
+                                    <span>123.456.789-00</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Gênero:</strong>
+                                    <span>Masculino</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Informações Profissionais -->
+                    <div class="card">
+                        <div class="card-header bg-info">
+                            <h3>💼 Informações Profissionais</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <strong>Tipo de Profissional:</strong>
+                                    <span class="badge badge-medico">Médico</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Registro Profissional:</strong>
+                                    <span>CRM/SP 123456</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Especialidade:</strong>
+                                    <span>Cardiologia</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Anos de Experiência:</strong>
+                                    <span>15 anos</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Status:</strong>
+                                    <span class="badge badge-ativo">Ativo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="col-sidebar">
+                    <!-- Status e Ações -->
+                    <div class="card">
+                        <div class="card-header bg-dark">
+                            <h3>⚙️ Status e Ações</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-item">
+                                <strong>Status da Conta:</strong>
+                                <span class="badge badge-ativo">Ativo</span>
+                            </div>
+                            
+                            <div class="action-grid">
+
+                                <a href="{{ url_for('admin.desativar_profissional', id=profissional.id) }}" 
+                                   class="btn btn-warning"
+                                   onclick="return confirm('Tem certeza que deseja desativar este profissional?')">
+                                   ⏸️ Desativar
+                                </a> 
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Informações de Contato -->
+                    <div class="card">
+                        <div class="card-header bg-secondary">
+                            <h3>📞 Contato</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-item">
+                                <strong>E-mail:</strong>
+                                <span>daniel.silva@email.com</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Telefone:</strong>
+                                <span>(11) 98765-4321</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Endereço:</strong>
+                                <span>Rua das Flores, 123 - São Paulo/SP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Estatísticas -->
+                    <div class="card">
+                        <div class="card-header bg-purple">
+                            <h3>📊 Estatísticas</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-item">
+                                <strong>Total de Atendimentos:</strong>
+                                <span>247</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Avaliação Média:</strong>
+                                <div class="rating">
+                                    <span class="star">★</span>
+                                    <span>4.8 (156 avaliações)</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <strong>Atendimentos Este Mês:</strong>
+                                <span>28</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Homecare. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

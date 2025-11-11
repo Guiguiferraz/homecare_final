@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validar Profissional - HomeCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-page">
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='logo.jpg') }}" alt="HomeCare">
+                </div>
+                <span>HomeCare Admin</span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('admin.dashboard') }}" class="nav-link">Dashboard</a>
+                <a href="{{ url_for('admin.listar_profissionais') }}" class="nav-link">Profissionais</a>
+                <a href="{{ url_for('auth.logout') }}" class="nav-link">Sair</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Validar Profissional</h1>
+                <a href="{{ url_for('admin.listar_profissionais') }}" class="btn btn-secondary">Voltar</a>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="row">
+                <div class="col-main">
+                    <!-- Informações do Profissional -->
+                    <div class="card">
+                        <div class="card-header bg-info">
+                            <h3>👨‍⚕️ Informações do Profissional</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <strong>Nome Completo:</strong>
+                                    <span>{{ profissional.nome_completo }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>CPF:</strong>
+                                    <span>{{ profissional.cpf }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Data de Nascimento:</strong>
+                                    <span>{{ profissional.data_nascimento.strftime('%d/%m/%Y') }} ({{ profissional.calcular_idade() }} anos)</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Telefone:</strong>
+                                    <span>{{ profissional.telefone }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>E-mail:</strong>
+                                    <span>{{ profissional.usuario.email }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Informações Profissionais -->
+                    <div class="card">
+                        <div class="card-header bg-primary">
+                            <h3>💼 Informações Profissionais</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <strong>Tipo de Profissional:</strong>
+                                    <span class="badge badge-{{ profissional.tipo_profissional }}">
+                                        {{ profissional.tipo_profissional|title }}
+                                    </span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Registro Profissional:</strong>
+                                    <span>{{ profissional.registro_profissional }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Especialidade:</strong>
+                                    <span>{{ profissional.especialidade }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Anos de Experiência:</strong>
+                                    <span>{{ profissional.anos_experiencia or 'Não informado' }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Formação:</strong>
+                                    <span>{{ profissional.formacao or 'Não informado' }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sidebar">
+                    <!-- Ações de Validação -->
+                    <div class="card">
+                        <div class="card-header bg-warning">
+                            <h3>✅ Validação</h3>
+                        </div>
+                        <div class="card-body">
+                            <form action="{{ url_for('admin.validar_profissional', id=profissional.id) }}" method="POST">
+                                <div class="form-group">
+                                    <label for="observacoes">Observações (opcional)</label>
+                                    <textarea id="observacoes" name="observacoes" rows="4" 
+                                              placeholder="Observações sobre a validação..."></textarea>
+                                </div>
+                                
+                                <div class="action-grid">
+                                    <button type="submit" name="acao" value="aprovar" 
+                                            class="btn btn-success">✅ Aprovar Profissional</button>
+                                    <button type="submit" name="acao" value="rejeitar" 
+                                            class="btn btn-danger">❌ Rejeitar Profissional</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Status Atual -->
+                    <div class="card">
+                        <div class="card-header bg-secondary">
+                            <h3>📊 Status</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-item">
+                                <strong>Status Atual:</strong>
+                                <span class="badge badge-{{ profissional.status }}">
+                                    {{ profissional.status|title }}
+                                </span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Data de Cadastro:</strong>
+                                <span>{{ profissional.data_criacao.strftime('%d/%m/%Y') }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | HomeCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="logo-header">
+            <img src="{{ url_for('static', filename='logo.jpg') }}" alt="HomeCare Logo">
+        </div>
+
+        <h2>Bem-vindo(a)!</h2>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('auth.login') }}" method="POST">
+            <div class="input-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" 
+                       placeholder="seu@email.com" 
+                       maxlength="255" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Senha</label>
+                <input type="password" id="password" name="senha" 
+                       placeholder="Sua senha" required>
+            </div>
+
+            <a href="{{ url_for('auth.esqueceu_senha') }}" class="forgot-password">Esqueci minha senha</a>
+
+            <button type="submit" class="btn btn-primary">Entrar</button>
+        </form>
+
+        <div class="signup-section">
+            <p>Não tem uma conta?</p>
+            <div class="button-group">
+                <a href="{{ url_for('auth.cadastro_paciente_page') }}" class="btn btn-secondary">Sou Paciente</a>
+                <a href="{{ url_for('auth.cadastro_profissional_page') }}" class="btn btn-secondary">Sou Profissional</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

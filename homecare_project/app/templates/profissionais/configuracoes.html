@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - Homecare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="profissional-page">
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo">HC</div>
+                <span>Homecare</span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('profissional.meu_perfil') }}" class="nav-link">Voltar ao Perfil</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Configurações do Perfil</h1>
+                <p>Gerencie suas informações pessoais e disponibilidade</p>
+            </div>
+
+            <form method="POST">
+                <!-- SEÇÃO: INFORMAÇÕES PESSOAIS -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>👤 Informações Pessoais</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="nome_completo">Nome Completo *</label>
+                                <input type="text" id="nome_completo" name="nome_completo" 
+                                       value="{{ profissional.nome_completo }}" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="email">E-mail *</label>
+                                <input type="email" id="email" name="email" 
+                                       value="{{ usuario.email }}" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="telefone">Telefone</label>
+                                <input type="text" id="telefone" name="telefone" 
+                                       value="{{ profissional.telefone or '' }}">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="especialidade">Especialidade</label>
+                                <input type="text" id="especialidade" name="especialidade" 
+                                       value="{{ profissional.especialidade or '' }}">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEÇÃO: DISPONIBILIDADE -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>📅 Disponibilidade</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label>Dias de Trabalho:</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="segunda" name="dias_trabalho" value="segunda">
+                                    <label for="segunda">Segunda-feira</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="terca" name="dias_trabalho" value="terca">
+                                    <label for="terca">Terça-feira</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="quarta" name="dias_trabalho" value="quarta">
+                                    <label for="quarta">Quarta-feira</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="quinta" name="dias_trabalho" value="quinta">
+                                    <label for="quinta">Quinta-feira</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="sexta" name="dias_trabalho" value="sexta">
+                                    <label for="sexta">Sexta-feira</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="sabado" name="dias_trabalho" value="sabado">
+                                    <label for="sabado">Sábado</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="horario_inicio">Horário de Início</label>
+                                <input type="time" id="horario_inicio" name="horario_inicio" value="08:00">
+                            </div>
+                            <div class="input-group">
+                                <label for="horario_fim">Horário de Término</label>
+                                <input type="time" id="horario_fim" name="horario_fim" value="18:00">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Tipos de Atendimento:</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="domiciliar" name="tipos_atendimento" value="domiciliar">
+                                    <label for="domiciliar">Atendimento Domiciliar</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="teleconsulta" name="tipos_atendimento" value="teleconsulta">
+                                    <label for="teleconsulta">Teleconsulta</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="{{ url_for('profissional.meu_perfil') }}" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        💾 Salvar Todas as Configurações
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

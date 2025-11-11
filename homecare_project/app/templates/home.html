@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeCare - Painel Principal</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-page">
+<header class="header">
+<nav class="navbar">
+<div class="nav-brand">
+<div class="logo">HC</div>
+<span>HomeCare</span>
+</div>
+<div class="nav-links">
+<a href="{{ url_for('home') }}" class="nav-link active">Início</a>
+<a href="{{ url_for('paciente.lista_pacientes') }}" class="nav-link">Pacientes</a>
+<a href="{{ url_for('paciente.listar_agendamentos') }}" class="nav-link">Agendamentos</a>
+<a href="{{ url_for('profissional.lista_profissionais') }}" class="nav-link">Profissionais</a>
+<a href="#" class="nav-link">Configurações</a>
+<div class="user-menu">
+<a href="{{ url_for('profissional.meu_perfil') }}" class="user-avatar user-avatar-link">
+JS
+</a>
+</div>
+</div>
+</nav>
+</header>
+<main class="main-content">
+<section class="welcome-section">
+<h1>Bem-vindo(a), {{ session.get('usuario_nome', 'Usuário') }}!</h1>
+<p>Aqui está um resumo das atividades do sistema.</p>
+</section>
+<div class="dashboard-cards">
+</div>
+<div class="quick-actions">
+<a href="{{ url_for('agendamento.novo_agendamento') }}" class="quick-action-btn">
+<span class="btn-icon">➕</span>
+<span>Novo Agendamento</span>
+</a>
+</div>
+</main>
+<footer class="footer">
+<p>© 2025 HomeCare - Todos os direitos reservados.</p>
+</footer>
+</body>
+</html>
